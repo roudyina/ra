@@ -1,0 +1,923 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;">```html
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>لعبة العربية</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game {
+    position: relative;
+    width: min(320px, 92vw);
+    height: min(560px, 92vh);
+    background: #333;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 3px solid #555;
+}
+
+#road {
+    position: absolute;
+    left: 10%;
+    top: 0;
+    width: 80%;
+    height: 100%;
+    background: #3b3b3b;
+}
+
+.line {
+    position: absolute;
+    width: 5px;
+    height: 55px;
+    background: white;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#car {
+    position: absolute;
+    width: 44px;
+    height: 72px;
+    left: calc(50% - 22px);
+    bottom: 25px;
+    background: #00bcd4;
+    border-radius: 9px;
+    z-index: 5;
+}
+
+#car::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    width: 30px;
+    height: 25px;
+    background: #bdefff;
+    border-radius: 5px;
+}
+
+#car::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    bottom: 7px;
+    width: 32px;
+    height: 7px;
+    background: #fff;
+    border-radius: 3px;
+}
+
+.wheel {
+    position: absolute;
+    width: 7px;
+    height: 20px;
+    background: #111;
+    border-radius: 3px;
+}
+
+.w1 {
+    left: -5px;
+    top: 15px;
+}
+
+.w2 {
+    right: -5px;
+    top: 15px;
+}
+
+.w3 {
+    left: -5px;
+    bottom: 12px;
+}
+
+.w4 {
+    right: -5px;
+    bottom: 12px;
+}
+
+.enemy {
+    position: absolute;
+    width: 44px;
+    height: 72px;
+    background: #e53935;
+    border-radius: 9px;
+    z-index: 4;
+}
+
+.enemy::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    width: 30px;
+    height: 25px;
+    background: #ddd;
+    border-radius: 5px;
+}
+
+.coin {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: gold;
+    border-radius: 50%;
+    border: 3px solid #b8860b;
+    z-index: 3;
+}
+
+#score {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 7px 10px;
+    background: rgba(0,0,0,.7);
+    color: white;
+    border-radius: 8px;
+    z-index: 20;
+    font-size: 13px;
+}
+
+#startScreen,
+#gameOver {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+}
+
+.box {
+    width: 82%;
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 15px;
+}
+
+.box h1 {
+    margin-top: 0;
+    color: #00e5ff;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: #00c853;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+    <div id="road">
+
+        <div class="line" style="top:20px"></div>
+        <div class="line" style="top:130px"></div>
+        <div class="line" style="top:240px"></div>
+        <div class="line" style="top:350px"></div>
+        <div class="line" style="top:460px"></div>
+
+    </div>
+
+    <div id="score">
+        Score: 0 | 🪙 0
+    </div>
+
+    <div id="car">
+
+        <div class="wheel w1"></div>
+        <div class="wheel w2"></div>
+        <div class="wheel w3"></div>
+        <div class="wheel w4"></div>
+
+    </div>
+
+
+    <div id="startScreen">
+
+        <div class="box">
+
+            <h1>🚗 CAR RUSH</h1>
+
+            <p>
+                حرك صباعك يمين وشمال
+                لتحريك العربية.
+            </p>
+
+            <button id="startButton">
+                ابدأ اللعبة
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="gameOver" class="hidden">
+
+        <div class="box">
+
+            <h1>💥 GAME OVER</h1>
+
+            <p id="finalText">
+                Score: 0
+            </p>
+
+            <button id="againButton">
+                العب تاني
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const game =
+document.getElementById("game");
+
+const road =
+document.getElementById("road");
+
+const car =
+document.getElementById("car");
+
+const scoreElement =
+document.getElementById("score");
+
+const startScreen =
+document.getElementById("startScreen");
+
+const gameOver =
+document.getElementById("gameOver");
+
+const startButton =
+document.getElementById("startButton");
+
+const againButton =
+document.getElementById("againButton");
+
+const finalText =
+document.getElementById("finalText");
+
+
+let playing = false;
+
+let score = 0;
+
+let coinScore = 0;
+
+let carX = 0;
+
+let enemies = [];
+
+let coins = [];
+
+let lastTime = 0;
+
+let enemyTime = 0;
+
+let coinTime = 0;
+
+let lineMove = 0;
+
+
+/* =========================
+   TOUCH
+========================= */
+
+game.addEventListener(
+    "touchmove",
+    function(e) {
+
+        if (!playing) return;
+
+        e.preventDefault();
+
+        const touch =
+            e.touches[0];
+
+        const rect =
+            game.getBoundingClientRect();
+
+        let x =
+            touch.clientX -
+            rect.left;
+
+        const gameWidth =
+            rect.width;
+
+        const carWidth =
+            44;
+
+        carX =
+            x / gameWidth * 100;
+
+        carX =
+            carX - 7;
+
+        if (carX < 10) {
+            carX = 10;
+        }
+
+        if (carX > 80) {
+            carX = 80;
+        }
+
+        car.style.left =
+            "calc(" +
+            carX +
+            "% - 22px)";
+
+    },
+    { passive: false }
+);
+
+
+/* =========================
+   START
+========================= */
+
+startButton.onclick =
+function() {
+
+    startGame();
+
+};
+
+
+againButton.onclick =
+function() {
+
+    startGame();
+
+};
+
+
+/* =========================
+   START GAME
+========================= */
+
+function startGame() {
+
+    playing = true;
+
+    score = 0;
+
+    coinScore = 0;
+
+    enemies = [];
+
+    coins = [];
+
+    enemyTime = 0;
+
+    coinTime = 0;
+
+    lineMove = 0;
+
+    carX = 50;
+
+    car.style.left =
+        "calc(50% - 22px)";
+
+
+    document
+        .querySelectorAll(".enemy")
+        .forEach(
+            e => e.remove()
+        );
+
+
+    document
+        .querySelectorAll(".coin")
+        .forEach(
+            e => e.remove()
+        );
+
+
+    startScreen.classList.add(
+        "hidden"
+    );
+
+    gameOver.classList.add(
+        "hidden"
+    );
+
+
+    scoreElement.textContent =
+        "Score: 0 | 🪙 0";
+
+
+    lastTime =
+        performance.now();
+
+
+    requestAnimationFrame(
+        gameLoop
+    );
+}
+
+
+/* =========================
+   CREATE ENEMY
+========================= */
+
+function createEnemy() {
+
+    const enemy =
+        document.createElement(
+            "div"
+        );
+
+    enemy.className =
+        "enemy";
+
+
+    const positions =
+        [22, 50, 78];
+
+
+    const position =
+        positions[
+            Math.floor(
+                Math.random() *
+                positions.length
+            )
+        ];
+
+
+    enemy.style.left =
+        "calc(" +
+        position +
+        "% - 22px)";
+
+
+    enemy.style.top =
+        "-80px";
+
+
+    road.appendChild(
+        enemy
+    );
+
+
+    enemies.push({
+
+        element: enemy,
+
+        x: position,
+
+        y: -80,
+
+        speed: 3 +
+            Math.random() * 2
+
+    });
+
+}
+
+
+/* =========================
+   CREATE COIN
+========================= */
+
+function createCoin() {
+
+    const coin =
+        document.createElement(
+            "div"
+        );
+
+    coin.className =
+        "coin";
+
+
+    const x =
+        15 +
+        Math.random() * 70;
+
+
+    coin.style.left =
+        "calc(" +
+        x +
+        "% - 12px)";
+
+
+    coin.style.top =
+        "-30px";
+
+
+    road.appendChild(
+        coin
+    );
+
+
+    coins.push({
+
+        element: coin,
+
+        x: x,
+
+        y: -30,
+
+        speed: 3
+
+    });
+
+}
+
+
+/* =========================
+   COLLISION
+========================= */
+
+function isCollision(
+    x1,
+    y1,
+    w1,
+    h1,
+    x2,
+    y2,
+    w2,
+    h2
+) {
+
+    return (
+
+        x1 < x2 + w2 &&
+
+        x1 + w1 > x2 &&
+
+        y1 < y2 + h2 &&
+
+        y1 + h1 > y2
+
+    );
+
+}
+
+
+/* =========================
+   GAME LOOP
+========================= */
+
+function gameLoop(time) {
+
+    if (!playing) {
+        return;
+    }
+
+
+    const delta =
+        time - lastTime;
+
+
+    lastTime =
+        time;
+
+
+    enemyTime +=
+        delta;
+
+    coinTime +=
+        delta;
+
+
+    lineMove +=
+        4;
+
+
+    if (lineMove > 110) {
+
+        lineMove = 0;
+
+    }
+
+
+    document
+        .querySelectorAll(".line")
+        .forEach(
+            function(line, index) {
+
+                let top =
+                    20 +
+                    index * 110 +
+                    lineMove;
+
+                if (top > 570) {
+                    top -= 660;
+                }
+
+                line.style.top =
+                    top + "px";
+
+            }
+        );
+
+
+    /* ENEMY */
+
+    if (
+        enemyTime > 850
+    ) {
+
+        createEnemy();
+
+        enemyTime = 0;
+
+    }
+
+
+    /* COIN */
+
+    if (
+        coinTime > 900
+    ) {
+
+        createCoin();
+
+        coinTime = 0;
+
+    }
+
+
+    moveEnemies();
+
+    moveCoins();
+
+
+    requestAnimationFrame(
+        gameLoop
+    );
+
+}
+
+
+/* =========================
+   MOVE ENEMIES
+========================= */
+
+function moveEnemies() {
+
+    const gameRect =
+        game.getBoundingClientRect();
+
+
+    const carRect =
+        car.getBoundingClientRect();
+
+
+    for (
+        let i = enemies.length - 1;
+
+        i >= 0;
+
+        i--
+    ) {
+
+        const enemy =
+            enemies[i];
+
+
+        enemy.y +=
+            enemy.speed;
+
+
+        enemy.element.style.top =
+            enemy.y + "px";
+
+
+        const enemyRect =
+            enemy.element
+                .getBoundingClientRect();
+
+
+        if (
+            isCollision(
+                carRect.left,
+                carRect.top,
+                carRect.width,
+                carRect.height,
+
+                enemyRect.left,
+                enemyRect.top,
+                enemyRect.width,
+                enemyRect.height
+            )
+        ) {
+
+            endGame();
+
+            return;
+
+        }
+
+
+        if (
+            enemy.y >
+            gameRect.height
+        ) {
+
+            enemy.element.remove();
+
+            enemies.splice(
+                i,
+                1
+            );
+
+            score++;
+
+            updateScore();
+
+        }
+
+    }
+
+}
+
+
+/* =========================
+   MOVE COINS
+========================= */
+
+function moveCoins() {
+
+    const gameRect =
+        game.getBoundingClientRect();
+
+
+    const carRect =
+        car.getBoundingClientRect();
+
+
+    for (
+        let i = coins.length - 1;
+
+        i >= 0;
+
+        i--
+    ) {
+
+        const coin =
+            coins[i];
+
+
+        coin.y +=
+            coin.speed;
+
+
+        coin.element.style.top =
+            coin.y + "px";
+
+
+        const coinRect =
+            coin.element
+                .getBoundingClientRect();
+
+
+        if (
+            isCollision(
+                carRect.left,
+                carRect.top,
+                carRect.width,
+                carRect.height,
+
+                coinRect.left,
+                coinRect.top,
+                coinRect.width,
+                coinRect.height
+            )
+        ) {
+
+            coin.element.remove();
+
+            coins.splice(
+                i,
+                1
+            );
+
+            coinScore++;
+
+            score += 5;
+
+            updateScore();
+
+            continue;
+
+        }
+
+
+        if (
+            coin.y >
+            gameRect.height
+        ) {
+
+            coin.element.remove();
+
+            coins.splice(
+                i,
+                1
+            );
+
+        }
+
+    }
+
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+function updateScore() {
+
+    scoreElement.textContent =
+        "Score: " +
+        score +
+        " | 🪙 " +
+        coinScore;
+
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+function endGame() {
+
+    playing = false;
+
+
+    finalText.textContent =
+        "Score: " +
+        score +
+        " | Coins: " +
+        coinScore;
+
+
+    gameOver.classList.remove(
+        "hidden"
+    );
+
+}
+
+
+/* =========================
+   INITIAL
+========================= */
+
+</script>
+
+</body>
+</html>
+```
+</pre>
+        </body>
+    </html>
